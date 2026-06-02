@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Community Event Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        body {
+            /* Removed the human image from Screenshot 2026-06-02 143236.jpg and added a clean background color */
+            background-color: #f4f7f6; 
+            background-image: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header id="mainHeader">
+        <h1>Community Event Portal</h1>
+        <p>Stay connected with your city council's local gatherings</p>
+        <nav>
+            <ul class="nav-menu">
+                <li><a href="#events">Events</a></li>
+                <li><a href="#bulletin">Bulletin</a></li>
+                <li><a href="#schedule">Schedule</a></li>
+                <li><a href="#register">Register</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        
+        <section id="events">
+            <h2>Upcoming Events</h2>
+            
+            <div class="event-grid">
+                <div class="eventCard">
+                    <!-- Exercise 1: Inline Style -->
+                    <h3 style="color: #dc3545;">Annual Food Festival</h3>
+                    <p class="event-desc">Join us for a day of culinary delights from local vendors. Experience flavors from around the community!</p>
+                    <button class="cta-button">Register Now</button>
+                </div>
+
+                <div class="eventCard">
+                    <h3>Charity Fun Run</h3>
+                    <p class="event-desc">Lace up your running shoes and support local families in need. 5K and 10K tracks available.</p>
+                    <button class="cta-button">Register Now</button>
+                </div>
+            </div>
+        </section>
+        <section id="bulletin">
+            <h2>Community Bulletin</h2>
+            <article class="news-article">
+                <h3>Council Announces Green Spaces Initiative</h3>
+                <p>The city council has approved a major initiative to expand urban green spaces over the next fiscal year. This project aims to introduce three new public parks, install community gardens, and plant over one thousand native trees along pedestrian corridors. Funding will be partially offset by eco-grants, ensuring zero extra burden on taxpayers.</p>
+                <p>Residents are encouraged to join the planning committee meetings hosted every Tuesday evening at the town hall. Volunteering opportunities for the initial planting phases will open early next month. Let's work together to make our neighborhood a cleaner, greener, and more vibrant place to live for generations to come.</p>
+            </article>
+        </section>
+        <section id="schedule">
+            <h2>Event Schedule Overview</h2>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Event Name</th>
+                            <th>Date</th>
+                            <th>Location</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Annual Food Festival</td>
+                            <td>June 15, 2026</td>
+                            <td>Central Park Main Square</td>
+                            <td>Open</td>
+                        </tr>
+                        <tr>
+                            <td>Charity Fun Run</td>
+                            <td>July 04, 2026</td>
+                            <td>Community Sports Complex</td>
+                            <td>Open</td>
+                        </tr>
+                        <tr>
+                            <td>Summer Concert Series</td>
+                            <td>August 12, 2026</td>
+                            <td>Riverfront Amphitheater</td>
+                            <td>Hidden</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <section id="register">
+            <h2>Quick Registration</h2>
+            <form class="registration-form">
+                <div class="form-group">
+                    <label for="name">Full Name:</label>
+                    <input type="text" id="name" placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address:</label>
+                    <input type="email" id="email" placeholder="john@example.com">
+                </div>
+                <button type="submit" class="cta-button">Submit Registration</button>
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 City Council. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

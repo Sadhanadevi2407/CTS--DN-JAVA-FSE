@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Community Event Portal</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #1abc9c;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+        section {
+            background: white;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        h2 {
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        #welcomeBanner {
+            background-color: #3498db;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .highlight {
+            background-color: #f1c40f;
+            color: #2c3e50;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .gallery-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        .gallery-table td {
+            padding: 15px;
+            text-align: center;
+            vertical-align: top;
+            width: 33.33%;
+        }
+        .gallery-img {
+            width: 100%;
+            max-width: 250px;
+            height: 150px;
+            object-fit: cover;
+            border: 3px solid #34495e;
+            border-radius: 6px;
+            transition: transform 0.3s, cursor 0.3s;
+        }
+        .gallery-img:hover {
+            transform: scale(1.03);
+        }
+        .enlarged {
+            transform: scale(1.5);
+            z-index: 10;
+            position: relative;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+        .caption {
+            display: block;
+            margin-top: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        input[type="text"], input[type="email"], input[type="date"], select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+        }
+        button {
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background-color: #27ae60;
+        }
+        .btn-danger {
+            background-color: #e74c3c;
+        }
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+        .btn-info {
+            background-color: #9b59b6;
+        }
+        .btn-info:hover {
+            background-color: #8e44ad;
+        }
+        output {
+            display: block;
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #e8f8f5;
+            color: #117a65;
+            border-left: 5px solid #2ecc71;
+            font-weight: bold;
+        }
+        .fee-display {
+            font-weight: bold;
+            color: #e67e22;
+            margin-top: 5px;
+        }
+        .char-counter {
+            font-size: 0.85rem;
+            color: #7f8c8d;
+            text-align: right;
+            margin-top: 2px;
+        }
+
+        /* Media Elements */
+        video {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+        #videoStatus {
+            font-weight: bold;
+            color: #27ae60;
+            margin-top: 5px;
+        }
+
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>City Portal</h1>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#events">Events</a>
+            <a href="#registration">Register</a>
+            <a href="#feedback">Feedback</a>
+            <a href="help.html" target="_blank">Help Docs</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="home">
+            <div id="welcomeBanner">
+                <h2>Welcome back, Resident!</h2>
+                <p>Thank you for playing an active role in making our city cleaner, safer, and more vibrant. Check out your dashboard below.</p>
+                <p style="margin-top: 10px;">
+                    <span style="color: #ff3333; font-weight: bold; background: white; padding: 2px 6px; border-radius: 4px;">SPECIAL OFFER:</span> 
+                    Register for any event today and get a <span class="highlight">Free Community Eco-Bag</span> at checkout!
+                </p>
+            </div>
+        </section>
+
+        <section id="events">
+            <h2>Community Events Gallery</h2>
+            <p>Take a look at some highlights from our past community gatherings. <em>(Double-click any image to toggle zoom)</em></p>
+            <table class="gallery-table">
+                <tr>
+                    <td>
+                        <img src="dance.jpeg" alt="Dance" title="Performance" class="gallery-img" ondblclick="toggleImageSize(this)">
+                        <span class="caption">Dance Performance</span>
+                    </td>
+                    <td>
+                        <img src="drama.jpeg" alt="Drama and Skits" title="Stage Drama Performance" class="gallery-img" ondblclick="toggleImageSize(this)">
+                        <span class="caption">Drama and skits</span>
+                    </td>
+                    <td>
+                        <img src="workshop.jpeg" alt="Workshop Session" title="Skill Development Workshop" class="gallery-img" ondblclick="toggleImageSize(this)">
+                        <span class="caption">Seminars and guest lectures</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <img src="sports.jpeg" alt="Sports Event" title="Community Sports Competition" class="gallery-img" ondblclick="toggleImageSize(this)">
+                        <span class="caption">Sports Events</span>
+                    </td>
+                    <td>
+                        <img src="healthcheckup.jpeg" alt="Health Checkup Camp" title="Free Medical Health Camp" class="gallery-img" ondblclick="toggleImageSize(this)">
+                        <span class="caption">Free Health Checkup Camp</span>
+                    </td>
+                    <td>
+                        <img src="festivals.jpeg" alt="Festival Celebration" title="Community Festival Night" class="gallery-img" ondblclick="toggleImageSize(this)">
+                        <span class="caption">Festival Celebration</span>
+                    </td>
+                </tr>
+            </table>
+        </section>
+
+        <section id="promoVideo">
+            <h2>Featured Video Invite</h2>
+            <p>Catch a glimpse of what to expect at our upcoming events:</p>
+            <video controls oncanplay="displayVideoStatus()">
+                <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div id="videoStatus"></div>
+        </section>
+
+        <section id="registration">
+            <h2>Event Registration Form</h2>
+            
+            <div style="margin-bottom: 20px; background: #ebf5fb; padding: 15px; border-radius: 6px;">
+                <strong>User Preferences:</strong>
+                <button type="button" class="btn-danger" style="padding: 5px 10px; font-size: 0.85rem; margin-left: 15px;" onclick="clearPreferences()">Clear Saved Preferences</button>
+            </div>
+
+            <form id="eventForm" onsubmit="handleFormSubmit(event)">
+                <div class="form-group">
+                    <label wholesalers for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" placeholder="John Doe" required autofocus>
+                </div>
+
+                <div class="form-group">
+                    <label wholesalers for="emailAddress">Email Address *</label>
+                    <input type="email" id="emailAddress" placeholder="john.doe@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label wholesalers for="phoneNumber">Phone Number (Validation on leave) *</label>
+                    <input type="text" id="phoneNumber" placeholder="123-456-7890" required onblur="validatePhoneNumber(this)">
+                </div>
+
+                <div class="form-group">
+                    <label wholesalers for="eventDate">Preferred Event Date *</label>
+                    <input type="date" id="eventDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label wholesalers for="eventType">Select Event Type *</label>
+                    <select id="eventType" required onchange="handleEventTypeChange(this)">
+                        <option value="dance_performance">Dance Performance Event ($10)</option>
+                        <option value="workshop">Community Workshop Session ($25)</option>
+                        <option value="festival">Cultural Festival Entry ($15)</option>
+                        <option value="sports_event">Sports Event Participation ($10)</option>
+                        <option value="health_checkup">Free Health Checkup Camp ($0)</option>
+                        <option value="drama">Drama & Theatre Show ($20)</option>
+                    </select>
+                    <div id="feeDisplay" class="fee-display"></div>
+                </div>
+
+                <button type="submit" id="submitBtn" onclick="logSubmitClick()">Register Now</button>
+                <output id="formOutput" style="display: none;"></output>
+            </form>
+        </section>
+
+        <section id="feedback">
+            <h2>Real-time Portal Feedback</h2>
+            <div class="form-group">
+                <label for="feedbackText">Tell us how we can improve the local community experience:</label>
+                <textarea id="feedbackText" rows="4" placeholder="Type your thoughts here..." onkeyup="countCharacters(this)"></textarea>
+                <div id="charCounter" class="char-counter">Characters remaining: 250</div>
+            </div>
+
+            <hr style="margin: 20px 0; border: 0; border-top: 1px solid #ddd;">
+
+            <h2>Find Nearest Event Mapping</h2>
+            <p>Allow access to your device location to locate active community centers closest to you.</p>
+            <button type="button" class="btn-info" style="margin-top: 10px;" onclick="findNearbyEvents()">Find Nearby Events</button>
+            <div id="geoOutput" style="margin-top: 15px; font-weight: bold;"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 City Council Administration. Designed for Civic Engagement.</p>
+    </footer>
+
+    <script>
+        // Track form modification states
+        let formModified = false;
+        document.getElementById('eventForm').addEventListener('input', () => {
+            formModified = true;
+        });
+
+        // 6. Handle Blur: Validate Phone Number Format
+        function validatePhoneNumber(input) {
+            console.log("Debugging Log: Triggered onblur validation for field ID " + input.id);
+            const regex = /^\d{3}-\d{3}-\d{4}$/;
+            if (input.value && !regex.test(input.value)) {
+                alert("Invalid configuration! Please enter the phone number in standard 123-456-7890 format.");
+                input.style.borderColor = "#e74c3c";
+            } else if(input.value) {
+                input.style.borderColor = "#2ecc71";
+            }
+        }
+
+        
+        function handleEventTypeChange(selectElement) {
+            const feeDisplay = document.getElementById('feeDisplay');
+            const selectedValue = selectElement.value;
+            let feeString = "";
+
+            switch(selectedValue) {
+                case 'tree_planting': feeString = "Event Fee: FREE"; break;
+                case 'food_fest': feeString = "Event Fee: $15.00"; break;
+                case 'art_workshop': feeString = "Event Fee: $25.00"; break;
+                case 'charity_run': feeString = "Event Fee: $10.00"; break;
+                default: feeString = "";
+            }
+            feeDisplay.innerText = feeString;
+
+            if (selectedValue) {
+                localStorage.setItem('preferredEventType', selectedValue);
+                console.log(`Saved preference to localStorage: ${selectedValue}`);
+            }
+        }
+
+        function logSubmitClick() {
+            console.log("Console Tracking: User executed Form Submit Action via element ID 'submitBtn'.");
+        }
+
+        function toggleImageSize(img) {
+            img.classList.toggle('enlarged');
+            console.log("Gallery Zoom State Toggled for image: " + img.alt);
+        }
+
+        function countCharacters(textarea) {
+            const maxLength = 250;
+            let currentLen = textarea.value.length;
+            if (currentLen > maxLength) {
+                textarea.value = textarea.value.substring(0, maxLength);
+                currentLen = maxLength;
+            }
+            document.getElementById('charCounter').innerText = "Characters remaining: " + (maxLength - currentLen);
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault(); 
+            formModified = false; 
+
+            const name = document.getElementById('fullName').value;
+            const email = document.getElementById('emailAddress').value;
+            const chosenEvent = document.getElementById('eventType').options[document.getElementById('eventType').selectedIndex].text;
+            
+            const outputElement = document.getElementById('formOutput');
+            outputElement.style.display = "block";
+            outputElement.innerText = `Success! Thank you ${name} (${email}). You have locked your reservation for the [${chosenEvent}]. Check your mailbox for entry confirmation guidelines!`;
+            
+            alert("Registration Submitted Successfully!");
+        }
+
+        function displayVideoStatus() {
+            document.getElementById('videoStatus').innerText = "✓ Video feed verified: Ready to stream.";
+            console.log("Media Lifecycle Event: oncanplay handler executed successfully.");
+        }
+
+        window.onbeforeunload = function() {
+            if (formModified) {
+                return "You have form mutations in progress. Are you sure you want to abandon updates?";
+            }
+        };
+        function clearPreferences() {
+            localStorage.clear();
+            sessionStorage.clear();
+            document.getElementById('eventType').value = "";
+            document.getElementById('feeDisplay').innerText = "";
+            alert("Local Cache and Session Storage items dropped successfully.");
+            console.log("Storage state flushed via 'Clear Preferences'.");
+        }
+
+        function findNearbyEvents() {
+            const output = document.getElementById('geoOutput');
+            output.innerText = "Querying internal navigation satellite matrices...";
+
+            if (!navigator.geolocation) {
+                output.style.color = "#e74c3c";
+                output.innerText = "Geolocation support context missing from executing browser context environment.";
+                return;
+            }
+
+            const geoOptions = {
+                enableHighAccuracy: true,
+                timeout: 8000,
+                maximumAge: 0
+            };
+
+            navigator.geolocation.getCurrentPosition(geoSuccess, geoError, geoOptions);
+        }
+
+        function geoSuccess(position) {
+            const output = document.getElementById('geoOutput');
+            output.style.color = "#2c3e50";
+            // Formatting coordinates to 4 decimal places for cleanliness
+            const lat = position.coords.latitude.toFixed(4);
+            const lon = position.coords.longitude.toFixed(4);
+            output.innerHTML = `📍 Coordinates Retrieved! Latitude: <span class="highlight">${lat}</span> | Longitude: <span class="highlight">${lon}</span><br><span style='color:#27ae60; font-size:0.9rem;'>Nearest Hub Match Found: Civic Central Plaza Center (0.8 miles away)</span>`;
+            console.log(`Geolocation coordinates parsed safely: Lat ${lat}, Lon ${lon}`);
+        }
+
+        function geoError(error) {
+            const output = document.getElementById('geoOutput');
+            output.style.color = "#e74c3c";
+            switch(error.code) {
+                case error.PERMISSION_DENIED:
+                    output.innerText = "Access blocked: Request execution permission denied by host user layer.";
+                    break;
+                case error.POSITION_UNAVAILABLE:
+                    output.innerText = "Location telemetry dropped: Grid position context unresolvable.";
+                    break;
+                case error.TIMEOUT:
+                    output.innerText = "Operation Aborted: Exceeded timeout threshold bounds parsing coordinates.";
+                    break;
+                default:
+                    output.innerText = "Unexpected runtime positioning failure error occurred.";
+            }
+            console.warn(`Geolocation execution error encountered (${error.code}): ${error.message}`);
+        }
+
+    
+        window.onload = function() {
+            console.log("Portal Environment Initialized. Executing layout compliance routines.");
+            const savedEvent = localStorage.getItem('preferredEventType');
+            if (savedEvent) {
+                const selectElement = document.getElementById('eventType');
+                selectElement.value = savedEvent;
+                handleEventTypeChange(selectElement);
+                console.log(`Pre-selected choice configuration initialized from cache profile matching key context: ${savedEvent}`);
+            }
+        }
+    </script>
+</body>
+</html>

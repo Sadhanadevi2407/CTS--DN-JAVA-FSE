@@ -1,0 +1,52 @@
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f8f9fa;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar-brand {
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+header {
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.card {
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+.btn {
+  border-radius: 8px;
+}
+
+form {
+  background-color: #ffffff;
+}
+
+[class*="col-"] {
+  border-radius: 5px;
+}
+
+footer {
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.bg-light {
+  border: 1px solid #ddd;
+}
+
+.container {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
